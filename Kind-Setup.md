@@ -1,22 +1,27 @@
 **Kind Setup:**
 
 * To install Kind we need Pre-installations
-*  1. Golang
-*  2. Docker
+    1. Golang
+    2. Docker
 
 **Install Golang:**
 
-* Download the latest Golang from the website: https://golang.org/dl/ * 
+* Download the latest Golang from the website: https://golang.org/dl/ 
 
    $ wget https://golang.org/dl/go1.15.2.linux-amd64.tar.gz
 
+* un-tar the downloaded file to a particular path:
+
    $ tar zxf go1.15.2.linux-amd64.tar.gz -C /usr/local
 
+* Export the path run the Go cmds
+  
    $ export PATH=$PATH:/usr/local/go/bin
+
+* Check Golang Version
 
    $ go version
       go version go1.15.2 linux/amd64
-
    $ export PATH=$PATH:/usr/local/go/bin
 
 **Install Docker:**
@@ -75,38 +80,41 @@
 
 * Download the latest release with the command:
 
-  $ curl -LO "https://storage.googleapis.com/kubernetes-release/release/$(curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt)/bin/linux/amd64/kubectl"
+   $ curl -LO "https://storage.googleapis.com/kubernetes-release/release/$(curl -s https://storage.googleapis.com/kubernetes- 
+     release/release/stable.txt)/bin/linux/amd64/kubectl"
 
 * Make the kubectl binary executable.
   
-  $ chmod +x ./kubectl
+   $ chmod +x ./kubectl
 
-Move the binary into your PATH
+* Move the binary into your PATH
   
-  $ sudo mv ./kubectl /usr/local/bin/kubectl
+   $ sudo mv ./kubectl /usr/local/bin/kubectl
 
-Test to ensure the version you installed is up-to-date:
+* Test to ensure the version you installed is up-to-date:
 
-  $ kubectl version --client
+   $ kubectl version --client
 
 
-Create Cluster Using Kind
+* Create Cluster Using Kind
 
-  $ kind create cluster
+   $ kind create cluster
 
-When you list your kind clusters, you will see something like the following:
+* When you list your kind clusters, you will see something like the following:
   
-  $ kind get clusters
-    kind
-In order to interact with a specific cluster, you only need to specify the cluster name as a context in kubectl:
+   $ kind get clusters
+     kind
 
-  $ kubectl cluster-info --context kind-kind
+* In order to interact with a specific cluster, you only need to specify the cluster name as a context in kubectl:
 
-**Multi-node clusters**
+   $ kubectl cluster-info --context kind-kind
 
-For a sample create file kind-example-config.yaml 
 
-# three node (two workers) cluster config
+**Multi-node Clusters**
+
+* For a sample create file kind-example-config.yaml 
+
+# Three node (two workers) cluster config
 kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
 nodes:
@@ -114,15 +122,15 @@ nodes:
 - role: worker
 - role: worker
 
-Run the below command to create a multi-node cluster
+* Run the below command to create a multi-node cluster
 
-  $ kind create cluster --config kind-example-config.yamlv
+   $ kind create cluster --config kind-example-config.yaml
 
-**Control-plane HA**
+**Control-plane HA Setup**
 
-You can also have a cluster with multiple control-plane nodes:
+* You can also have a cluster with multiple control-plane nodes:
 
-# a cluster with 3 control-plane nodes and 3 workers
+# cluster with 3 control-plane nodes and 3 workers
 kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
 nodes:
