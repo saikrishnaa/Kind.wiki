@@ -57,7 +57,7 @@
     $(lsb_release -cs) \
     stable"
 
-* INSTALL DOCKER ENGINE
+* Install Docker Engine
 
    $ sudo apt-get update
    $ sudo apt-get install docker-ce docker-ce-cli containerd.io
@@ -70,13 +70,13 @@
 
    Docker version 19.03.12, build 48a66213fe
 
-**Install Kind**
+**Install Kind Config**
 
 * Install Kind using Golang
   
   GO111MODULE="on" go get sigs.k8s.io/kind@v0.9.0
 
-**Install Kubectl**
+**Install Kubectl Config**
 
 * Download the latest release with the command:
 
@@ -130,7 +130,7 @@ nodes:
 
 * You can also have a cluster with multiple control-plane nodes:
 
-# cluster with 3 control-plane nodes and 3 workers
+# Cluster with 3 control-plane nodes and 3 workers
 kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
 nodes:
