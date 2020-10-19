@@ -76,6 +76,10 @@
   
   GO111MODULE="on" go get sigs.k8s.io/kind@v0.9.0
 
+* Export file
+   
+  export PATH=$PATH:~/go/bin
+
 **Install Kubectl Config**
 
 * Download the latest release with the command:
